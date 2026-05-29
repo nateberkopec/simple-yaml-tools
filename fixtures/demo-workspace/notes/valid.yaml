@@ -1,0 +1,14 @@
+client: Acme Corp
+date: 2026-05-29
+status: active
+tags:
+  - onboarding
+  - performance
+  - ruby
+notes:
+  - summary: Kickoff call completed
+    owner: Nate
+    priority: high
+  - summary: Send profiling checklist
+    owner: Sam
+    priority: medium

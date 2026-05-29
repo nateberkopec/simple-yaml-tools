@@ -1,0 +1,9 @@
+client: Broken Co
+date: 2026-05-29
+status: active
+tags:
+  - yaml
+  - validation
+notes:
+  - summary: Missing closing quote
+    owner: "Nate

@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client note",
+  "description": "A note captured during a client call or working session.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client", "date", "status", "tags", "notes"],
+  "properties": {
+    "client": {
+      "type": "string",
+      "title": "Client name",
+      "description": "The human-readable client or account name."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of the conversation in YYYY-MM-DD format."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["prospect", "active", "paused", "closed"],
+      "description": "Current lifecycle state for this client relationship."
+    },
+    "tags": {
+      "type": "array",
+      "description": "Short labels used for filtering and search.",
+      "items": {
+        "type": "string",
+        "description": "A single lowercase topic tag."
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Individual dated notes about interactions with the client.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["summary", "owner"],
+        "properties": {
+          "summary": {
+            "type": "string",
+            "description": "A concise description of what happened."
+          },
+          "owner": {
+            "type": "string",
+            "description": "The person responsible for the follow-up."
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "How urgent this note or follow-up is."
+          }
+        }
+      }
+    }
+  }
+}

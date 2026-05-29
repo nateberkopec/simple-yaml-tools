@@ -1,0 +1,9 @@
+src/**
+.vscode/**
+fixtures/**
+tsconfig.json
+.gitignore
+.vscodeignore
+*.vsix
+.git/**
+.pi/**

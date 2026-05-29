@@ -1,0 +1,9 @@
+? [client, name]
+: Acme Corp
+date: 2026-05-29
+status: active
+tags:
+  - yaml
+notes:
+  - summary: Complex YAML keys are valid YAML, but not valid schema object keys
+    owner: Nate

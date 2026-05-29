@@ -1,0 +1,113 @@
+{
+  "name": "simple-yaml-tools",
+  "displayName": "Simple YAML Tools",
+  "description": "Lightweight YAML validation, schema hovers, and sorting commands for VS Code.",
+  "version": "0.0.1",
+  "publisher": "nateberkopec",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nateberkopec/simple-yaml-tools.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onCommand:simpleYaml.sortKeys",
+    "onCommand:simpleYaml.sortSequences",
+    "onCommand:simpleYaml.sortKeysAndSequences"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "yaml",
+        "aliases": [
+          "YAML",
+          "yaml"
+        ],
+        "extensions": [
+          ".yaml",
+          ".yml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configuration": {
+      "title": "Simple YAML Tools",
+      "properties": {
+        "simpleYaml.validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable YAML syntax and JSON Schema validation."
+        },
+        "simpleYaml.schemas": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Associate JSON/YAML schemas with YAML files. Keys are schema URLs, absolute paths, or workspace-relative paths; values are a glob string or array of globs. Compatible shape with `yaml.schemas`."
+        },
+        "simpleYaml.maxNumberOfProblems": {
+          "type": "number",
+          "default": 200,
+          "minimum": 1,
+          "description": "Maximum diagnostics reported per YAML document."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "simpleYaml.sortKeys",
+        "title": "YAML: Sort Keys"
+      },
+      {
+        "command": "simpleYaml.sortSequences",
+        "title": "YAML: Sort Lists"
+      },
+      {
+        "command": "simpleYaml.sortKeysAndSequences",
+        "title": "YAML: Sort Keys and Lists"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "simpleYaml.sortKeys",
+          "when": "editorLangId == yaml",
+          "group": "1_modification"
+        },
+        {
+          "command": "simpleYaml.sortSequences",
+          "when": "editorLangId == yaml",
+          "group": "1_modification"
+        },
+        {
+          "command": "simpleYaml.sortKeysAndSequences",
+          "when": "editorLangId == yaml",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "minimatch": "^10.0.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.24",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.8.3"
+  }
+}

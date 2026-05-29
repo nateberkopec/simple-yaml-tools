@@ -1,0 +1,17 @@
+status: active
+notes:
+  - owner: Zoe
+    summary: Third item
+    priority: low
+  - owner: Ana
+    summary: First item
+    priority: high
+  - owner: Max
+    summary: Second item
+    priority: medium
+tags:
+  - ruby
+  - onboarding
+  - client
+client: Sorting Demo Inc
+date: 2026-05-29
